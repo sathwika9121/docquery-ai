@@ -1,4 +1,5 @@
 
+
 package com.docquery.config;
 
 import com.docquery.security.JwtFilter;
@@ -27,43 +28,33 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}")
     private String allowedOrigins;
 
-    // Password encryption
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Spring Security configuration
     @Bean
     public SecurityFilterChain filterChain(
             HttpSecurity http,
             JwtFilter jwtFilter) throws Exception {
 
         http
-            // Disable CSRF for stateless REST APIs
             .csrf(csrf -> csrf.disable())
-
-            // Enable CORS
             .cors(cors -> {})
-
-            // Stateless authentication using JWT
             .sessionManagement(sm ->
                 sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
-
-            // Endpoint authorization
             .authorizeHttpRequests(auth -> auth
 
-                // Allow async and error dispatches
                 .dispatcherTypeMatchers(
                     jakarta.servlet.DispatcherType.ASYNC,
                     jakarta.servlet.DispatcherType.ERROR
                 ).permitAll()
 
-                // Public endpoints
                 .requestMatchers(
                     "/",
                     "/error",
+                    "/actuator/health",
                     "/api/auth/register",
                     "/api/auth/login",
                     "/api/auth/forgot-password",
@@ -71,11 +62,8 @@ public class SecurityConfig {
                     "/api/chat/shared/**"
                 ).permitAll()
 
-                // All remaining endpoints require authentication
                 .anyRequest().authenticated()
             )
-
-            // Add JWT filter
             .addFilterBefore(
                 jwtFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -84,7 +72,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // CORS configuration
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -95,18 +82,10 @@ public class SecurityConfig {
         );
 
         config.setAllowedMethods(
-            List.of(
-                "GET",
-                "POST",
-                "PUT",
-                "PATCH",
-                "DELETE",
-                "OPTIONS"
-            )
+            List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
         );
 
         config.setAllowedHeaders(List.of("*"));
-
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
