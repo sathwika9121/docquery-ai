@@ -1,0 +1,74 @@
+
+# =====================================
+# PRIVATE FILES AND ENVIRONMENT VARIABLES
+# =====================================
+.env
+.env.*
+!.env.example
+
+# =====================================
+# CERTIFICATES AND UPLOADS
+# =====================================
+backend/certs/*.pem
+backend/uploads/
+**/uploads/
+
+# =====================================
+# JAVA / SPRING BOOT BACKEND
+# =====================================
+backend/target/
+target/
+*.class
+*.jar
+*.war
+
+# =====================================
+# REACT / NODE FRONTEND
+# =====================================
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =====================================
+# PYTHON FILES
+# =====================================
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+ENV/
+
+# =====================================
+# IDE FILES
+# =====================================
+.vscode/
+.idea/
+*.iml
+
+# =====================================
+# LOG FILES
+# =====================================
+*.log
+logs/
+
+# =====================================
+# OPERATING SYSTEM FILES
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# TEMPORARY FILES
+# =====================================
+*.tmp
+*.temp
+*.bak
+*.swp
