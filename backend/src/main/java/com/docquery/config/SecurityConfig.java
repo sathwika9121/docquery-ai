@@ -1,5 +1,4 @@
 
-
 package com.docquery.config;
 
 import com.docquery.security.JwtFilter;
@@ -25,7 +24,7 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
 
-    @Value("${app.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}")
+    @Value("${app.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173,https://docquery-ai-sigma.vercel.app}")
     private String allowedOrigins;
 
     @Bean
@@ -40,10 +39,13 @@ public class SecurityConfig {
 
         http
             .csrf(csrf -> csrf.disable())
+
             .cors(cors -> {})
+
             .sessionManagement(sm ->
                 sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
+
             .authorizeHttpRequests(auth -> auth
 
                 .dispatcherTypeMatchers(
@@ -64,6 +66,7 @@ public class SecurityConfig {
 
                 .anyRequest().authenticated()
             )
+
             .addFilterBefore(
                 jwtFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -78,14 +81,24 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOriginPatterns(
-            Arrays.asList(allowedOrigins.split(","))
+            Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)
+                .toList()
         );
 
         config.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
+            )
         );
 
         config.setAllowedHeaders(List.of("*"));
+
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
